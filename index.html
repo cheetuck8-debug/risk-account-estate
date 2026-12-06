@@ -168,7 +168,7 @@
   <div class="grid">
     <div class="card"><div class="k">Where it runs</div><div class="v mono">/home/wtd/wtd-bot-server<br>wtd-bot · wtd-audit · wtd-chrome (:1)</div></div>
     <div class="card"><div class="k">Config / login</div><div class="v mono">config.local.json → boLogin.username<br><span style="color:var(--tx3)">root-only, per-site password override (FW)</span></div></div>
-    <div class="card"><div class="k">Dashboard</div><div class="v mono">wtd.mcwriskops.com<br>127.0.0.1:8788 · admin API 8787</div></div>
+    <div class="card"><div class="k">Dashboard</div><div class="v mono">wtd.mcwriskops.com</div></div>
     <div class="card"><div class="k">Sites</div><div class="v">Live on <b>M1 K1 B1 M2 B3 B4 B5 TK JW FW</b><br>
       <span style="color:var(--tx3)">Off: B2 G1 M3 D88 VN9 GA68 ST C1</span></div></div>
   </div>
@@ -236,7 +236,7 @@
     per-vendor profit table with 7-day and 30-day totals. Writes nothing, sends nothing to Telegram.</p>
 
   <div class="grid">
-    <div class="card"><div class="k">Where it runs</div><div class="v mono">/opt/vendor-report<br>vendor-report.service · uvicorn 127.0.0.1:8002</div></div>
+    <div class="card"><div class="k">Where it runs</div><div class="v mono">/opt/vendor-report<br>vendor-report.service</div></div>
     <div class="card"><div class="k">Config / login</div><div class="v mono">vendor_report_fetcher.py → USERNAME<br><span style="color:var(--tx3)">root-only, never exposed by the API</span></div></div>
     <div class="card"><div class="k">Public</div><div class="v mono">kpi.mcwriskops.com/vendor</div></div>
     <div class="card"><div class="k">Session</div><div class="v">Fresh sign-in per fetch cycle, no stored browser session, 8 workers</div></div>
@@ -488,8 +488,8 @@
     chip dumping and bonus farming. It only reads: the decision on every player it flags stays with the staff on its board.</p>
 
   <div class="grid">
-    <div class="card"><div class="k">Where it runs</div><div class="v mono">/opt/sportsdesk<br>sportsdesk.service · node server.js · 127.0.0.1:8300</div></div>
-    <div class="card"><div class="k">Config / login</div><div class="v mono">data/settings.json → bo.user = riskai6<br><span style="color:var(--tx3)">root-only (mode 600) · session kept in data/profile</span></div></div>
+    <div class="card"><div class="k">Where it runs</div><div class="v mono">/opt/sportsdesk<br>sportsdesk.service</div></div>
+    <div class="card"><div class="k">Config / login</div><div class="v mono">data/settings.json → bo.user = riskai6<br><span style="color:var(--tx3)">root-only · session kept in its own Chrome profile</span></div></div>
     <div class="card"><div class="k">Board</div><div class="v mono">riskdesk.mcwriskops.com/sports/<br><span style="color:var(--tx3)">link + board password · /sports/admin/ needs an account</span></div></div>
     <div class="card"><div class="k">Sites</div><div class="v">All 18, each switched on and off separately<br>
       <span style="color:var(--tx3)">3 requests per host, 16 at a time</span></div></div>
