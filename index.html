@@ -116,11 +116,12 @@
     <a href="#riskai3"><span class="dot"></span>riskai3<small>RiskDesk</small></a>
     <a href="#riskai4"><span class="dot"></span>riskai4<small>Central</small></a>
     <a href="#riskai5"><span class="dot warn"></span>riskai5<small>Dispose</small></a>
+    <a href="#riskai6"><span class="dot"></span>riskai6<small>Sports</small></a>
     <a href="#kpi"><span class="dot off"></span>KPI<small>Dashboard</small></a>
   </nav>
   <div class="side-foot">
-    Five back-office accounts, 18 brands.<br>
-    Source: VPS the company VPS,<br>measured Nov 23–24, 2026.
+    Six back-office accounts, 18 brands.<br>
+    Source: the company VPS,<br>measured Nov 23–24 and Dec 6, 2026.
   </div>
 </aside>
 
@@ -128,13 +129,13 @@
 <header class="hero">
   <h1>Back-office accounts — what each one actually does</h1>
   <p class="lede">One account per system, one reader each. Every write a system can make is listed below,
-    and so is everything it is blocked from doing. Payment stays with the payment department in all five cases.</p>
+    and so is everything it is blocked from doing. Only two of the six can write at all, and payment stays with the payment department in every case.</p>
   <div class="meta">
     <span class="tag"><b>18</b> brands</span>
-    <span class="tag"><b>5</b> accounts</span>
+    <span class="tag"><b>6</b> accounts</span>
     <span class="tag"><b>2</b> can write to the back office</span>
     
-    <span class="tag">Reviewed <b>Nov 24, 2026</b></span>
+    <span class="tag">Reviewed <b>Dec 6, 2026</b></span>
   </div>
 </header>
 
@@ -150,6 +151,7 @@
       <tr><td class="acc">riskai3</td><td>RiskDesk</td><td class="y">Read-only</td><td class="n">None</td><td class="n">None</td><td class="n">Running</td></tr>
       <tr><td class="acc">riskai4</td><td>Risk Central</td><td class="y">Read-only</td><td class="n">None — bot paused</td><td class="n">None</td><td class="n">Running · not on the risk VPS</td></tr>
       <tr><td class="acc">riskai5</td><td>Exchange Update Bot</td><td class="m">Reject · take back · deactivate</td><td>Reject, take-back, inactive, remark, active</td><td class="m">Rejects &amp; recalls — never pays out</td><td class="n">Running</td></tr>
+      <tr><td class="acc">riskai6</td><td>SportsDesk</td><td class="y">Read-only</td><td class="n">None</td><td class="n">None</td><td class="n">Running · all 18 sites</td></tr>
     </tbody>
   </table>
 </div>
@@ -475,6 +477,84 @@
   </tbody></table>
 </section>
 
+<!-- ============ riskai6 ============ -->
+<section id="riskai6">
+  <div class="sec-head">
+    <h2><span>riskai6</span> — SportsDesk</h2>
+    <span class="pill run">Running</span><span class="pill w">Read-only</span>
+  </div>
+  <p class="role">Continuous sports scanner. Every pass it reads today's top winners and top turnover on all 18 sites,
+    opens each player's bet list and the largest bet details, and scores them for matched betting, syndicates,
+    chip dumping and bonus farming. It only reads: the decision on every player it flags stays with the staff on its board.</p>
+
+  <div class="grid">
+    <div class="card"><div class="k">Where it runs</div><div class="v mono">/opt/sportsdesk<br>sportsdesk.service · node server.js · 127.0.0.1:8300</div></div>
+    <div class="card"><div class="k">Config / login</div><div class="v mono">data/settings.json → bo.user = riskai6<br><span style="color:var(--tx3)">root-only (mode 600) · session kept in data/profile</span></div></div>
+    <div class="card"><div class="k">Board</div><div class="v mono">riskdesk.mcwriskops.com/sports/<br><span style="color:var(--tx3)">link + board password · /sports/admin/ needs an account</span></div></div>
+    <div class="card"><div class="k">Sites</div><div class="v">All 18, each switched on and off separately<br>
+      <span style="color:var(--tx3)">3 requests per host, 16 at a time</span></div></div>
+  </div>
+
+  <h3>What it reads <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx3)">— all 18 sites, with riskai6 only</span></h3>
+  <table class="t">
+    <tbody>
+      <tr><td>Top winners &amp; top turnover</td><td><code>searchTurnReport</code> — the platform day's (GMT+8) biggest sports winners and heaviest turnover, per site and currency. <span style="color:var(--tx3)">Every pass</span></td></tr>
+      <tr><td>Bet list &amp; bet details</td><td><code>searchBetDetails</code> — every bet of each scanned player: event, market, side, odds, stake, settle time, IP, device. <span style="color:var(--tx3)">Largest bets only, each opened once</span></td></tr>
+      <tr><td>Bonus history</td><td><code>searchProfileBonus</code> — rebates, deposit bonuses, streak challenges per player. Read again after the rebate hour</td></tr>
+      <tr><td>Day summary</td><td><code>searchBetSummaryDetails</code> — turnover and profit per product, so bonuses are compared with all play and not just sports</td></tr>
+      <tr><td>Full player roster</td><td>A slice of every site's player list (up to 2,000 a site a day), read once and confirmed with bet details — this is the population the chip-dumping test runs over</td></tr>
+      <tr><td>Live-casino rounds</td><td><code>searchGameTransactionDetail</code> — game rounds behind a suspect sports bet</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What it works out</h3>
+  <table class="t">
+    <tbody>
+      <tr><td>Top winners</td><td>Win rate against what the odds imply (z-score), concentration in one market, repeated odd stakes, low-odds stake share, bonus wallet use, and a High / Medium / Low score per player</td></tr>
+      <tr><td>Matched bettors &amp; hedges</td><td>Two accounts on the same provider, match and settle second within minutes, at similar stakes. Side agreement is tested against the provider's own rate, so meeting on a crowded market proves nothing</td></tr>
+      <tr><td>Syndicates</td><td>Accounts joined by strong pairs, shared fixed IPs, small flagged mobile IPs, identical day figures</td></tr>
+      <tr><td>Chip dumping</td><td>Every pair of accounts in the day's roster: out of <i>m</i> shared bets, <i>k</i> ended on opposite sides — binomial tail, corrected for the number of pairs tested, then confirmed against the bet details</td></tr>
+      <tr><td>Bonus farming</td><td>Flat sports win/loss, self-hedged markets, half the eligible stake parked at 1.50–1.60, bonus as a share of turnover, deposit bonuses stacked in one day, streak challenges</td></tr>
+      <tr><td>Timing</td><td>Early fancy winners — winning far more than expected although their bets settle much later than other bettors' on the same match</td></tr>
+      <tr><td>Stake patterns</td><td>The same odd stake repeated across accounts and days, per currency</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div>
+      <h3>Safeguards</h3>
+      <ul class="safe">
+        <li>Read-only by construction — every back-office call is a report or member-search <code>GET</code>; there is no write code path</li>
+        <li>Known hosts only — requests go to the 18 sites' own back-office addresses, nothing else</li>
+        <li>Paced — 3 requests per host and 16 in total, a live pass then a rest, so the back office never gets a burst</li>
+        <li>Two refused sign-ins in a row stop auto-login with riskai6 until the login is fixed on the BO account page</li>
+        <li>Its own files only, written atomically after each pass; one gz per platform day, kept 90 days</li>
+        <li>Board behind a link and a board password; admin behind an account, every sign-in in <code>audit.log</code></li>
+        <li>Scan can be paused, or one past date re-queued, from admin without touching the back office</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What it never does</h3>
+      <ul class="never">
+        <li>Approve, reject, hold, pay or settle a withdrawal or deposit</li>
+        <li>Change a player's status, VIP level, group, limits or risk remark</li>
+        <li>Create, edit or delete a bonus, adjustment or promotion</li>
+        <li>Change any back-office setting or back-office user</li>
+        <li>Sign in with any account other than riskai6</li>
+        <li>Send anything to Telegram or to another system</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Where results go</h3>
+  <table class="t"><tbody>
+    <tr><td>riskdesk.mcwriskops.com/sports/</td><td>Top winners and top turnover for any date range, with tabs for chip dumping, farming, linked pairs, syndicates, shared markets, events, shared IPs, stake patterns and a summary — holders of the board password</td></tr>
+    <tr><td>CSV</td><td>Any tab exported from the board — same audience, a download of what the board already shows</td></tr>
+    <tr><td>/sports/admin/</td><td>Scan state and progress, per-site login result, sites on and off, pause / re-scan / rebuild, sign-in audit — admin accounts</td></tr>
+    <tr><td>Kept on the VPS</td><td><code>data/days</code> (one file per platform day), <code>data/views</code> (built tables), <code>data/wide</code> (roster slices), <code>cookies.json</code>, <code>audit.log</code>. 90-day retention, no player password</td></tr>
+  </tbody></table>
+</section>
+
 <!-- ============ kpi dashboard ============ -->
 <section id="kpi">
   <div class="sec-head">
@@ -534,9 +614,9 @@
 </section>
 
 <footer>
-  Measured on the VPS (the company VPS) Nov 23–24, 2026 — systemd units, running processes, configs and logs.
+  Measured on the VPS (the company VPS) Nov 23–24 and Dec 6, 2026 — systemd units, running processes, configs and logs.
   Session liveness per account was not re-verified, because signing in would kick the running system.
-  Account rights for riskai5 are taken from the bot's own behaviour and the rights granted on the account.
+  Account rights for riskai5 and riskai6 are taken from the bot's own behaviour and the rights granted on the account.
 </footer>
 </main>
 </div>
