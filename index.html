@@ -79,7 +79,12 @@
   @media(max-width:1100px){.shots.two{grid-template-columns:1fr}}
   .shots figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .shots a{display:block;line-height:0;background:#0b1017}
-  .shots img{display:block;width:100%;height:auto}
+  .shots img{display:block;width:100%;height:auto;cursor:zoom-in}
+  #lightbox{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:24px;
+    background:rgba(3,6,10,.94);cursor:zoom-out}
+  #lightbox.on{display:flex}
+  #lightbox img{max-width:100%;max-height:100%;border-radius:8px;border:1px solid var(--line2);
+    box-shadow:0 24px 70px rgba(0,0,0,.75)}
   .shots figcaption{padding:9px 13px;font-size:12px;line-height:1.45;color:var(--tx3);border-top:1px solid var(--line);background:var(--panel)}
   h3{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--tx3);
     margin:30px 0 10px;font-weight:600}
@@ -184,11 +189,11 @@
 
   <div class="shots two">
     <figure>
-      <a href="screenshots/riskai_wtd_dashboard_overview.png" target="_blank" rel="noopener"><img src="screenshots/riskai_wtd_dashboard_overview.png" alt="riskai — WTD bot dashboard overview" loading="lazy"></a>
+      <img src="screenshots/riskai_wtd_dashboard_overview.png" alt="riskai — WTD bot dashboard overview" loading="lazy">
       <figcaption>Overview — all withdrawals today, who verified them, sites today, top reasons not approved</figcaption>
     </figure>
     <figure>
-      <a href="screenshots/riskai_wtd_dashboard_statistics.png" target="_blank" rel="noopener"><img src="screenshots/riskai_wtd_dashboard_statistics.png" alt="riskai — WTD bot statistics tab" loading="lazy"></a>
+      <img src="screenshots/riskai_wtd_dashboard_statistics.png" alt="riskai — WTD bot statistics tab" loading="lazy">
       <figcaption>Statistics — bot share per site and per day, last 7 days</figcaption>
     </figure>
   </div>
@@ -265,7 +270,7 @@
 
   <div class="shots">
     <figure>
-      <a href="screenshots/riskai2_vendor_report.png" target="_blank" rel="noopener"><img src="screenshots/riskai2_vendor_report.png" alt="riskai2 — Vendor Report page" loading="lazy"></a>
+      <img src="screenshots/riskai2_vendor_report.png" alt="riskai2 — Vendor Report page" loading="lazy">
       <figcaption>Top 10 win/loss per site and vendor, with the 7-day and 30-day totals</figcaption>
     </figure>
   </div>
@@ -329,7 +334,7 @@
 
   <div class="shots">
     <figure>
-      <a href="screenshots/riskai3_riskdesk_pending_board.png" target="_blank" rel="noopener"><img src="screenshots/riskai3_riskdesk_pending_board.png" alt="riskai3 — RiskDesk pending board" loading="lazy"></a>
+      <img src="screenshots/riskai3_riskdesk_pending_board.png" alt="riskai3 — RiskDesk pending board" loading="lazy">
       <figcaption>Pending withdrawals per site and currency — the board riskai3 feeds</figcaption>
     </figure>
   </div>
@@ -534,11 +539,11 @@
 
   <div class="shots two">
     <figure>
-      <a href="screenshots/riskai6_sportsdesk_overview.png" target="_blank" rel="noopener"><img src="screenshots/riskai6_sportsdesk_overview.png" alt="riskai6 — SportsDesk overview" loading="lazy"></a>
+      <img src="screenshots/riskai6_sportsdesk_overview.png" alt="riskai6 — SportsDesk overview" loading="lazy">
       <figcaption>Overview — top winners, top turnover and the flagged counts per category</figcaption>
     </figure>
     <figure>
-      <a href="screenshots/riskai6_sportsdesk_priority.png" target="_blank" rel="noopener"><img src="screenshots/riskai6_sportsdesk_priority.png" alt="riskai6 — SportsDesk priority tab" loading="lazy"></a>
+      <img src="screenshots/riskai6_sportsdesk_priority.png" alt="riskai6 — SportsDesk priority tab" loading="lazy">
       <figcaption>Priority — one row per flagged account, worst first, with the reason and the score</figcaption>
     </figure>
   </div>
@@ -679,6 +684,27 @@
   };
   window.addEventListener('scroll',mark,{passive:true}); mark();
 })();
+</script>
+<script>
+  (function(){
+    var lb = null;
+    function close(){ if (lb) lb.classList.remove("on"); }
+    function open(src, alt){
+      if (!lb) {
+        lb = document.createElement("div"); lb.id = "lightbox";
+        var im = document.createElement("img"); lb.appendChild(im);
+        lb.addEventListener("click", close);
+        document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+        document.body.appendChild(lb);
+      }
+      var img = lb.firstChild; img.src = src; img.alt = alt || "";
+      lb.classList.add("on");
+    }
+    document.addEventListener("click", function(e){
+      var t = e.target;
+      if (t && t.tagName === "IMG" && t.closest(".shots")) { e.preventDefault(); open(t.src, t.alt); }
+    });
+  })();
 </script>
 </body>
 </html>
