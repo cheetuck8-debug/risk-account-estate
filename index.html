@@ -133,6 +133,7 @@
     <a href="#riskai5"><span class="dot warn"></span>riskai5<small>Dispose</small></a>
     <a href="#riskai6"><span class="dot"></span>riskai6<small>Sports</small></a>
     <a href="#kpi"><span class="dot off"></span>KPI<small>Dashboard</small></a>
+    <a href="#tg"><span class="dot"></span>TG Alert<small>Groups</small></a>
   </nav>
   <div class="side-foot">
     Six back-office accounts, 18 brands.<br>
@@ -338,26 +339,6 @@
     <figure>
       <img src="screenshots/riskai3_riskdesk_monitors.png" alt="riskai3 — RiskDesk monitors board" loading="lazy">
       <figcaption>Monitors — all 15 checks with their mode (Live / Off), scan time and alerts in the last 24 h, under the master switch that decides whether they may write to the alerts feed · snapshot 10 Dec 2026</figcaption>
-    </figure>
-  </div>
-
-  <h3>Telegram outputs</h3>
-  <div class="shots two">
-    <figure>
-      <img src="screenshots/riskai3_tg_hold_monitor.png" alt="Hold Monitor" loading="lazy">
-      <figcaption>Hold Monitor — every hold is announced with site, player, amount and who held it, and RISKDESK posts the lock-cancelled and arena alerts here · snapshot 10 Dec 2026</figcaption>
-    </figure>
-    <figure>
-      <img src="screenshots/riskai3_tg_all_site_risk_alert.png" alt="All site risk alert" loading="lazy">
-      <figcaption>All site risk alert — Top Player Alert: site, currency, player, vendor, profit, turnover, bet count and the exact reason the alert fired · snapshot 10 Dec 2026</figcaption>
-    </figure>
-    <figure>
-      <img src="screenshots/riskai3_tg_hourly_report.png" alt="Hourly Report" loading="lazy">
-      <figcaption>Hourly Report — the endorsement list plus the full player card behind each one: registration, deposits, withdrawals, bonus, game-by-game win/loss and the written conclusion · snapshot 10 Dec 2026</figcaption>
-    </figure>
-    <figure>
-      <img src="screenshots/riskai3_tg_gross_margin.png" alt="Risk Data Hourly Report" loading="lazy">
-      <figcaption>Risk Data Hourly Report — Gross Margin at 20:45 and 21:00: margin and turnover per site in every currency, with the losing sites listed underneath · snapshot 10 Dec 2026</figcaption>
     </figure>
   </div>
 
@@ -721,6 +702,45 @@
     <tr><td>kpi.mcwriskops.com</td><td>Per-verifier KPI, rank, late / MIA, leave modal and the attendance import — risk team and management</td></tr>
     <tr><td>Mobile view</td><td>The same pages rendered for phone use</td></tr>
   </tbody></table>
+</section>
+
+<!-- ============ TG Alert ============ -->
+<section id="tg">
+  <div class="sec-head">
+    <h2><span>TG Alert</span> — where the alerts are worked</h2>
+    <span class="pill run">Running</span><span class="pill r">Team procedure</span>
+  </div>
+  <p class="role">Not an account of its own: the Telegram groups are where the bots post and where the case gets closed.
+    Risk alerts, hold alerts and fraud alerts land here, each one has an owner, a response expectation and a written outcome —
+    and the outcome is put back on the case in the back office.</p>
+
+  <h3>The procedure</h3>
+  <ul class="write">
+    <li><b>Defined</b> — how Telegram alerts are handled: which alerts land in the group (risk, hold and fraud alerts), what each one requires, and who owns it</li>
+    <li><b>Response expectation</b> — every alert is checked, actioned and closed in the group with the outcome, and the case is remarked and group-tagged in the BO</li>
+    <li><b>Escalation</b> — anything above the team's limit, or any alert that cannot be cleared with the available data, goes to <b>[ADMIN]</b> with the case link and what was checked</li>
+    <li><b>Review</b> — alert quality reviewed with the team, recurring patterns reported so the alert rules and thresholds stay useful</li>
+  </ul>
+
+  <h3>The four groups</h3>
+  <div class="shots two">
+    <figure>
+      <img src="screenshots/riskai3_tg_hold_monitor.png" alt="Hold Monitor" loading="lazy">
+      <figcaption>Hold Monitor — every hold is announced with site, player, amount and who held it, and RISKDESK posts the lock-cancelled and arena alerts here · snapshot 10 Dec 2026</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/riskai3_tg_all_site_risk_alert.png" alt="All site risk alert" loading="lazy">
+      <figcaption>All site risk alert — Top Player Alert: site, currency, player, vendor, profit, turnover, bet count and the exact reason the alert fired · snapshot 10 Dec 2026</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/riskai3_tg_hourly_report.png" alt="Hourly Report" loading="lazy">
+      <figcaption>Hourly Report — the endorsement list plus the full player card behind each one: registration, deposits, withdrawals, bonus, game-by-game win/loss and the written conclusion · snapshot 10 Dec 2026</figcaption>
+    </figure>
+    <figure>
+      <img src="screenshots/riskai3_tg_gross_margin.png" alt="Risk Data Hourly Report" loading="lazy">
+      <figcaption>Risk Data Hourly Report — Gross Margin at 20:45 and 21:00: margin and turnover per site in every currency, with the losing sites listed underneath · snapshot 10 Dec 2026</figcaption>
+    </figure>
+  </div>
 </section>
 
 <footer>
