@@ -76,6 +76,7 @@
   /* ---- interface screenshots ---- */
   .shots{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 4px}
   .shots.two{grid-template-columns:1fr 1fr}
+  .shots.narrow figure{max-width:540px}
   @media(max-width:1100px){.shots.two{grid-template-columns:1fr}}
   .shots figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
   .shots a{display:block;line-height:0;background:#0b1017}
@@ -462,6 +463,14 @@
     <div class="card"><div class="k">Config / login</div><div class="v mono">/opt/urgent-dispose/env → BO_USER=riskai5<br><span style="color:var(--tx3)">mode 600 · fresh sign-in per command and site</span></div></div>
     <div class="card"><div class="k">Bot</div><div class="v mono">Disposal bot · English only<br><span style="color:var(--tx3)">TG_ALLOWED: 7 IDs, checked per message</span></div></div>
     <div class="card"><div class="k">Coverage</div><div class="v">All 18 sites, one site code per command. Group mode: bot is group admin and deletes messages from any ID outside the whitelist.</div></div>
+  </div>
+
+
+  <div class="shots narrow">
+    <figure>
+      <img src="screenshots/riskai5_exchange_update_bot.png" alt="riskai5 — exchange update bot in Telegram" loading="lazy">
+      <figcaption>The whole interface is a Telegram group — the command lists the accounts it will touch, the bot shows the exact run (auto-verify OFF → reject pending WD → take back funds → set inactive) and waits for the Authenticator code before it executes</figcaption>
+    </figure>
   </div>
 
   <h3>What it reads</h3>
