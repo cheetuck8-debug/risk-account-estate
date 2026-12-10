@@ -73,6 +73,14 @@
   .card .k{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:5px}
   .card .v{font-size:13.5px;color:var(--tx);line-height:1.5}
   .card .v.mono{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}
+  /* ---- interface screenshots ---- */
+  .shots{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0 4px}
+  .shots.two{grid-template-columns:1fr 1fr}
+  @media(max-width:1100px){.shots.two{grid-template-columns:1fr}}
+  .shots figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .shots a{display:block;line-height:0;background:#0b1017}
+  .shots img{display:block;width:100%;height:auto}
+  .shots figcaption{padding:9px 13px;font-size:12px;line-height:1.45;color:var(--tx3);border-top:1px solid var(--line);background:var(--panel)}
   h3{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--tx3);
     margin:30px 0 10px;font-weight:600}
   table.t{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
@@ -173,6 +181,18 @@
       <span style="color:var(--tx3)">Off: B2 G1 M3 D88 VN9 GA68 ST C1</span></div></div>
   </div>
 
+
+  <div class="shots two">
+    <figure>
+      <a href="screenshots/riskai_wtd_dashboard_overview.png" target="_blank" rel="noopener"><img src="screenshots/riskai_wtd_dashboard_overview.png" alt="riskai — WTD bot dashboard overview" loading="lazy"></a>
+      <figcaption>Overview — all withdrawals today, who verified them, sites today, top reasons not approved</figcaption>
+    </figure>
+    <figure>
+      <a href="screenshots/riskai_wtd_dashboard_statistics.png" target="_blank" rel="noopener"><img src="screenshots/riskai_wtd_dashboard_statistics.png" alt="riskai — WTD bot statistics tab" loading="lazy"></a>
+      <figcaption>Statistics — bot share per site and per day, last 7 days</figcaption>
+    </figure>
+  </div>
+
   <h3>What it reads</h3>
   <table class="t">
     <tbody>
@@ -242,6 +262,14 @@
     <div class="card"><div class="k">Session</div><div class="v">Fresh sign-in per fetch cycle, no stored browser session, 8 workers</div></div>
   </div>
 
+
+  <div class="shots">
+    <figure>
+      <a href="screenshots/riskai2_vendor_report.png" target="_blank" rel="noopener"><img src="screenshots/riskai2_vendor_report.png" alt="riskai2 — Vendor Report page" loading="lazy"></a>
+      <figcaption>Top 10 win/loss per site and vendor, with the 7-day and 30-day totals</figcaption>
+    </figure>
+  </div>
+
   <h3>What it reads</h3>
   <table class="t"><tbody>
     <tr><td>Vendor report</td><td><code>GET /manager/ReportController/searchVendorReport</code> — per vendor, per currency, chosen range. <span style="color:var(--tx3)">On load + every 5 min (cache)</span></td></tr>
@@ -296,6 +324,14 @@
     <div class="card"><div class="k">Config / login</div><div class="v mono">/opt/pending-board/data/settings.json → bo.user<br><span style="color:var(--tx3)">root-only, re-login automatic</span></div></div>
     <div class="card"><div class="k">Public</div><div class="v mono">riskdesk.mcwriskops.com<br><span style="color:var(--tx3)">dashboard open · live board by private link · admin needs an account</span></div></div>
     <div class="card"><div class="k">Login stop rule</div><div class="v">Two refused sign-ins in a row stop all automatic sign-ins with riskai3 until an admin saves the login again</div></div>
+  </div>
+
+
+  <div class="shots">
+    <figure>
+      <a href="screenshots/riskai3_riskdesk_pending_board.png" target="_blank" rel="noopener"><img src="screenshots/riskai3_riskdesk_pending_board.png" alt="riskai3 — RiskDesk pending board" loading="lazy"></a>
+      <figcaption>Pending withdrawals per site and currency — the board riskai3 feeds</figcaption>
+    </figure>
   </div>
 
   <h3>What it reads <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx3)">— all 18 sites, with riskai3 only</span></h3>
@@ -493,6 +529,18 @@
     <div class="card"><div class="k">Board</div><div class="v mono">riskdesk.mcwriskops.com/sports/<br><span style="color:var(--tx3)">link + board password · /sports/admin/ needs an account</span></div></div>
     <div class="card"><div class="k">Sites</div><div class="v">All 18, each switched on and off separately<br>
       <span style="color:var(--tx3)">3 requests per host, 16 at a time</span></div></div>
+  </div>
+
+
+  <div class="shots two">
+    <figure>
+      <a href="screenshots/riskai6_sportsdesk_overview.png" target="_blank" rel="noopener"><img src="screenshots/riskai6_sportsdesk_overview.png" alt="riskai6 — SportsDesk overview" loading="lazy"></a>
+      <figcaption>Overview — top winners, top turnover and the flagged counts per category</figcaption>
+    </figure>
+    <figure>
+      <a href="screenshots/riskai6_sportsdesk_priority.png" target="_blank" rel="noopener"><img src="screenshots/riskai6_sportsdesk_priority.png" alt="riskai6 — SportsDesk priority tab" loading="lazy"></a>
+      <figcaption>Priority — one row per flagged account, worst first, with the reason and the score</figcaption>
+    </figure>
   </div>
 
   <h3>What it reads <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--tx3)">— all 18 sites, with riskai6 only</span></h3>
